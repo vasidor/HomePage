@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "Dark Start — новая вкладка",
+  "version": "1.0.0",
+  "description": "Минималистичная стартовая страница в тёмном стиле с Google, часами и настраиваемыми закладками.",
+  "chrome_url_overrides": {
+    "newtab": "newtab.html"
+  },
+  "permissions": ["storage"]
+}

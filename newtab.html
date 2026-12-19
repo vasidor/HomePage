@@ -1,0 +1,124 @@
+
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Новая вкладка</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23ececec' d='M3 10.5 12 3l9 7.5v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="backdrop" id="backdrop">
+    <iframe id="htmlBackgroundFrame" sandbox="allow-scripts allow-forms" referrerpolicy="no-referrer"></iframe>
+  </div>
+
+  <header class="topbar"></header>
+
+  <main class="main">
+    <section class="hero">
+      <div class="clock" id="clock">00:00</div>
+      <div class="date" id="date"></div>
+
+      <form class="search" id="searchForm">
+        <button class="search-icon" type="submit" aria-label="Искать">
+          <svg viewBox="0 0 24 24">
+            <circle cx="10.8" cy="10.8" r="6.8"/>
+            <path d="m16 16 5 5"/>
+          </svg>
+        </button>
+        <input id="searchInput" type="search"
+          placeholder="Поиск в Google"
+          autocomplete="off" spellcheck="false">
+        <span class="google-tag">Google</span>
+      </form>
+    </section>
+
+    <section class="bookmarks-section">
+      <div class="section-head">
+        <div class="section-title">Быстрый доступ</div>
+        <button class="add-btn" id="addBookmarkBtn">
+          <span>＋</span> Добавить
+        </button>
+      </div>
+      <div class="bookmark-grid" id="bookmarkGrid"></div>
+    </section>
+  </main>
+
+  <button class="settings-corner" id="customizeBtn"
+    title="Настройки" aria-label="Настройки">
+    <svg viewBox="0 0 24 24">
+      <path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z"/>
+      <path d="m19.4 15 .1.1a1.8 1.8 0 0 1-2.5 2.5l-.1-.1a1.8 1.8 0 0 0-3 .9v.2a1.8 1.8 0 0 1-3.6 0v-.2a1.8 1.8 0 0 0-3-.9l-.1.1a1.8 1.8 0 1 1-2.5-2.5l.1-.1a1.8 1.8 0 0 0-.9-3H3.7a1.8 1.8 0 0 1 0-3.6h.2a1.8 1.8 0 0 0 .9-3l-.1-.1a1.8 1.8 0 1 1 2.5-2.5l.1.1a1.8 1.8 0 0 0 3-.9v-.2a1.8 1.8 0 0 1 3.6 0v.2a1.8 1.8 0 0 0 3 .9l.1-.1a1.8 1.8 0 0 1 2.5 2.5l-.1.1a1.8 1.8 0 0 0 .9 3h.2a1.8 1.8 0 0 1 0 3.6h-.2a1.8 1.8 0 0 0-.9 3Z"/>
+    </svg>
+  </button>
+
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <section class="modal" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <h2>Настройки</h2>
+        <button class="close-btn" id="closeModal">×</button>
+      </div>
+
+      <div class="setting-block">
+        <div class="setting-label">Цвет фона</div>
+        <div class="background-options">
+          <button class="swatch active" data-color="#212121" style="--swatch:#212121"></button>
+          <button class="swatch" data-color="#171923" style="--swatch:#171923"></button>
+          <button class="swatch" data-color="#202124" style="--swatch:#202124"></button>
+          <button class="swatch" data-color="#182321" style="--swatch:#182321"></button>
+          <label class="color-picker-wrap">
+            <span>＋</span>
+            <input type="color" id="colorPicker" value="#212121">
+          </label>
+        </div>
+
+        <label class="upload-btn">
+          ▧ Загрузить изображение
+          <input type="file" id="backgroundFile" accept="image/*" hidden>
+        </label>
+
+        <label class="upload-btn html-upload-btn">
+          &lt;/&gt; Загрузить HTML-страницу
+          <input type="file" id="htmlBackgroundFile" accept=".html,.htm,text/html" hidden>
+        </label>
+
+        <button class="text-btn" id="removeBackground">Сбросить фон</button>
+        <p class="hint">Изображения и HTML-файлы хранятся локально. HTML отображается на весь экран позади элементов стартовой страницы.</p>
+      </div>
+
+      <div class="setting-divider"></div>
+
+      <div class="setting-block">
+        <div class="setting-label">Закладки</div>
+        <p class="hint">Добавляй сайты, меняй порядок перетаскиванием. Правая кнопка мыши или ⋯ открывает меню редактирования.</p>
+      </div>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="bookmarkModalBackdrop" hidden>
+    <section class="modal small-modal" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <h2 id="bookmarkModalTitle">Новая закладка</h2>
+        <button class="close-btn" id="closeBookmarkModal">×</button>
+      </div>
+      <form id="bookmarkForm" class="bookmark-form">
+        <label>
+          Название
+          <input id="bookmarkName" maxlength="28" placeholder="Например, GitHub" required>
+        </label>
+        <label>
+          Адрес сайта
+          <input id="bookmarkUrl" type="url" placeholder="https://example.com" required>
+        </label>
+        <div class="form-actions">
+          <button type="button" class="secondary-btn" id="cancelBookmark">Отмена</button>
+          <button type="submit" class="primary-btn">Сохранить</button>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
