@@ -1,738 +1,508 @@
 /* =========================================================
-   Dark Start — основной стиль
+   Dark Start — оптимизированный стиль
    ========================================================= */
-
-/* 1. Переменные и базовый сброс
-   --------------------------------------------------------- */
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
 :root {
-    color-scheme: dark;
-
-    --bg: #212121;
-    --surface: #2b2b2b;
-    --surface-hover: #383838;
-    --surface-input: #1f1f1f;
-    --border: #414141;
-
-    --text: #ececec;
-    --text-secondary: #bdbdbd;
-    --text-muted: #898989;
-
-    --accent: #10a37f;
-    --danger: #ef8f8f;
-
-    --radius-sm: 9px;
-    --radius-md: 12px;
-    --radius-lg: 17px;
-
-    --shadow-modal: 0 18px 60px rgba(0, 0, 0, 0.28);
+  color-scheme: dark;
+  --bg: #212121;
+  --surface: #2b2b2b;
+  --surface-hover: #383838;
+  --surface-input: #1f1f1f;
+  --border: #414141;
+  --text: #ececec;
+  --text-secondary: #bdbdbd;
+  --text-muted: #898989;
+  --accent: #10a37f;
+  --danger: #ef8f8f;
+  --radius-sm: 9px;
+  --radius-md: 12px;
+  --radius-lg: 17px;
+  --shadow-modal: 0 18px 60px rgba(0, 0, 0, 0.28);
 }
 
-* {
-    box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
-html,
-body {
-    min-height: 100%;
-    margin: 0;
-    font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-    color: var(--text);
-    background: var(--bg);
+html, body {
+  min-height: 100%;
+  margin: 0;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--text);
+  background: var(--bg);
 }
 
 body {
-    min-height: 100vh;
-    overflow-x: hidden;
+  min-height: 100dvh;
+  overflow-x: clip;
 }
 
-button,
-input {
-    font: inherit;
-}
+button, input { font: inherit; }
+button { color: inherit; }
 
-button {
-    color: inherit;
-}
-
-
-/* 2. Фон страницы
-   --------------------------------------------------------- */
+/* ---------- Фон ---------- */
 .backdrop {
-    position: fixed;
-    z-index: 0;
-    inset: 0;
-    overflow: hidden;
-    background: var(--bg) center / cover no-repeat;
-    transition: background-color 0.25s ease;
+  position: fixed;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  background: var(--bg) center / cover no-repeat;
+  transition: background-color .25s ease;
 }
-
 .backdrop::after {
-    position: absolute;
-    z-index: 1;
-    inset: 0;
-    content: "";
-    background: rgba(0, 0, 0, 0.16);
-    pointer-events: none;
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  content: "";
+  background: rgba(0, 0, 0, .16);
+  pointer-events: none;
 }
-
 #htmlBackgroundFrame {
-    position: absolute;
-    z-index: 0;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    border: 0;
-    background: transparent;
-    pointer-events: none;
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  pointer-events: none;
 }
 
-
-/* 3. Структура страницы
-   --------------------------------------------------------- */
+/* ---------- Каркас ---------- */
 .topbar {
-    position: relative;
-    z-index: 2;
-    display: flex;
-    height: 68px;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 34px;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  height: 68px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 34px;
 }
-
-.brand {
-    display: none;
-}
-
-.top-actions {
-    display: flex;
-    gap: 8px;
-}
-
 .main {
-    position: relative;
-    z-index: 2;
-    display: flex;
-    min-height: calc(100vh - 68px);
-    flex-direction: column;
-    align-items: center;
-    padding: 0 24px 70px;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  min-height: calc(100dvh - 68px);
+  flex-direction: column;
+  align-items: center;
+  padding: 0 24px 70px;
 }
 
-
-/* 4. Часы и дата
-   --------------------------------------------------------- */
+/* ---------- Часы / поиск ---------- */
 .hero {
-    display: flex;
-    width: min(680px, 100%);
-    flex-direction: column;
-    align-items: center;
-    margin-top: clamp(72px, 15vh, 165px);
+  display: flex;
+  width: min(680px, 100%);
+  flex-direction: column;
+  align-items: center;
+  margin-top: clamp(72px, 15vh, 165px);
 }
-
 .clock {
-    font-size: clamp(52px, 7vw, 76px);
-    font-weight: 500;
-    line-height: 1.05;
-    letter-spacing: -4px;
-    font-variant-numeric: tabular-nums;
-    text-shadow: 0 2px 20px rgba(0, 0, 0, 0.12);
+  font-size: 86px;
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -4px;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 2px 20px rgba(0, 0, 0, .12);
 }
-
 .date {
-    margin: 10px 0 32px;
-    color: #b5b5b5;
-    font-size: 14px;
-    letter-spacing: 0.1px;
+  margin: 10px 0 32px;
+  color: #b5b5b5;
+  font-size: 14px;
+  letter-spacing: .1px;
 }
 
-
-/* 5. Поиск Google
-   --------------------------------------------------------- */
 .search {
-    display: flex;
-    width: min(620px, 100%);
-    height: 56px;
-    align-items: center;
-    gap: 13px;
-    padding: 0 17px;
-    border: 1px solid rgba(255, 255, 255, 0.075);
-    border-radius: 15px;
-    background: rgba(43, 43, 43, 0.96);
-    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.13);
-    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+  display: flex;
+  width: min(620px, 100%);
+  height: 56px;
+  align-items: center;
+  gap: 13px;
+  padding: 0 17px;
+  border: 1px solid rgba(255, 255, 255, .075);
+  border-radius: 15px;
+  background: rgba(43, 43, 43, .96);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, .13);
+  transition: border-color .18s ease, box-shadow .18s ease;
 }
-
 .search:focus-within {
-    border-color: rgba(255, 255, 255, 0.2);
-    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.22);
+  border-color: rgba(255, 255, 255, .2);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, .22);
 }
-
 .search-icon {
-    display: grid;
-    flex: 0 0 auto;
-    place-items: center;
-    padding: 0;
-    border: 0;
-    background: transparent;
-    color: #a6a6a6;
-    cursor: pointer;
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #a6a6a6;
+  cursor: pointer;
 }
-
 .search-icon svg {
-    width: 20px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.8;
-    stroke-linecap: round;
+  width: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
 }
-
 .search input {
-    width: 100%;
-    min-width: 0;
-    padding: 0;
-    border: 0;
-    outline: 0;
-    background: transparent;
-    color: var(--text);
-    font-size: 15px;
-    font-weight: 400;
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--text);
+  font-size: 15px;
 }
+.search input::placeholder { color: var(--text-muted); }
 
-.search input::placeholder {
-    color: var(--text-muted);
-}
-
-.google-tag {
-    flex: 0 0 auto;
-    color: #858585;
-    font-size: 12px;
-    white-space: nowrap;
-}
-
-
-/* 6. Быстрый доступ и плитки закладок
-   --------------------------------------------------------- */
+/* ---------- Закладки ---------- */
 .bookmarks-section {
-    width: min(700px, 100%);
-    margin-top: 42px;
+  width: min(700px, 100%);
+  margin-top: 42px;
 }
-
 .section-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 18px;
-    padding: 0 2px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+  padding: 0 2px;
 }
-
 .section-title {
-    color: #c5c5c5;
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 0.15px;
+  color: #c5c5c5;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .15px;
 }
-
 .add-btn {
-    padding: 7px 11px;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: var(--radius-sm);
-    background: rgba(43, 43, 43, 0.75);
-    color: var(--text-secondary);
-    font-size: 12px;
-    font-weight: 500;
-    cursor: pointer;
-    transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+  padding: 7px 11px;
+  border: 1px solid rgba(255, 255, 255, .08);
+  border-radius: var(--radius-sm);
+  background: rgba(43, 43, 43, .75);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background .18s ease, color .18s ease, border-color .18s ease;
 }
-
 .add-btn:hover {
-    border-color: #505050;
-    background: var(--surface-hover);
-    color: #fff;
+  border-color: #505050;
+  background: var(--surface-hover);
+  color: #fff;
 }
-
-.add-btn span {
-    margin-right: 4px;
-    font-size: 15px;
-}
+.add-btn span { margin-right: 4px; font-size: 15px; }
 
 .bookmark-grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 13px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 13px;
 }
-
 .bookmark {
-    position: relative;
-    display: flex;
-    min-height: 106px;
-    align-items: center;
-    justify-content: center;
-    overflow: visible;
-    padding: 12px;
-    border: 1px solid rgba(255, 255, 255, 0.055);
-    border-radius: 13px;
-    background: rgba(42, 42, 42, 0.88);
-    color: #dedede;
-    text-align: center;
-    text-decoration: none;
-    cursor: pointer;
-    transition:
-        transform 0.18s ease,
-        background 0.18s ease,
-        border-color 0.18s ease;
+  position: relative;
+  display: flex;
+  min-height: 106px;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  border: 1px solid rgba(255, 255, 255, .055);
+  border-radius: 13px;
+  background: rgba(42, 42, 42, .88);
+  color: #dedede;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform .18s ease, background .18s ease, border-color .18s ease;
 }
-
 .bookmark:hover {
-    transform: translateY(-2px);
-    border-color: rgba(255, 255, 255, 0.13);
-    background: rgba(53, 53, 53, 0.96);
+  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, .13);
+  background: rgba(53, 53, 53, .96);
 }
-
-.bookmark.dragging {
-    opacity: 0.42;
-}
-
-.bookmark.drag-over {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-}
-
-/* В текущем дизайне плитки содержат только название сайта. */
-.site-icon {
-    display: none !important;
-}
+.bookmark.dragging { opacity: .42; }
+.bookmark.drag-over { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 .site-name {
-    position: static;
-    z-index: 1;
-    max-width: 100%;
-    overflow: hidden;
-    color: var(--text);
-    font-size: 24px;
-    font-weight: 500;
-    text-align: center;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    text-shadow: none;
+  max-width: 100%;
+  overflow: hidden;
+  color: var(--text);
+  font-size: 24px;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .bookmark-menu {
-    position: absolute;
-    z-index: 5;
-    top: 7px;
-    right: 7px;
-    width: 27px;
-    height: 27px;
-    padding: 0;
-    border: 0;
-    border-radius: 7px;
-    background: #303030;
-    color: #ddd;
-    font-size: 19px;
-    line-height: 1;
-    cursor: pointer;
-    opacity: 0;
-    transition: opacity 0.15s ease, background 0.15s ease;
+  position: absolute;
+  z-index: 5;
+  top: 7px;
+  right: 7px;
+  width: 27px;
+  height: 27px;
+  padding: 0;
+  border: 0;
+  border-radius: 7px;
+  background: #303030;
+  color: #ddd;
+  font-size: 19px;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity .15s ease, background .15s ease;
 }
-
 .bookmark:hover .bookmark-menu,
-.bookmark-menu:focus {
-    opacity: 1;
-}
-
-.bookmark-menu:hover {
-    background: #494949;
-    color: #fff;
-}
+.bookmark-menu:focus { opacity: 1; }
+.bookmark-menu:hover { background: #494949; color: #fff; }
 
 .empty-hint {
-    grid-column: 1 / -1;
-    padding: 24px;
-    border: 1px dashed #454545;
-    border-radius: var(--radius-md);
-    color: #8e8e8e;
-    font-size: 13px;
-    text-align: center;
+  grid-column: 1 / -1;
+  padding: 24px;
+  border: 1px dashed #454545;
+  border-radius: var(--radius-md);
+  color: #8e8e8e;
+  font-size: 13px;
+  text-align: center;
 }
 
-
-/* 7. Кнопки интерфейса
-   --------------------------------------------------------- */
-.icon-btn {
-    display: grid;
-    width: 38px;
-    height: 38px;
-    place-items: center;
-    border: 1px solid transparent;
-    border-radius: 10px;
-    background: rgba(45, 45, 45, 0.75);
-    color: #c5c5c5;
-    cursor: pointer;
-    transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
-}
-
-.icon-btn:hover {
-    border-color: #4a4a4a;
-    background: #393939;
-    color: #fff;
-}
-
-.icon-btn svg {
-    width: 18px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.6;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-}
-
-/* Кнопка настроек: фиксированный квадрат и центрирование без смещений. */
+/* ---------- Кнопка настроек ---------- */
 .settings-corner {
-    position: fixed;
-    z-index: 5;
-    bottom: 20px;
-    left: 22px;
-    display: grid;
-    width: 44px;
-    height: 44px;
-    place-items: center;
-    margin: 0;
-    padding: 0;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: var(--radius-md);
-    appearance: none;
-    background: rgba(30, 30, 30, 0.88);
-    color: #aaa;
-    cursor: pointer;
-    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  position: fixed;
+  z-index: 5;
+  bottom: 20px;
+  left: 22px;
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 1px solid rgba(255, 255, 255, .1);
+  border-radius: var(--radius-md);
+  appearance: none;
+  background: rgba(30, 30, 30, .88);
+  color: #aaa;
+  cursor: pointer;
+  transition: background .2s ease, color .2s ease, border-color .2s ease;
 }
-
 .settings-corner:hover {
-    border-color: #555;
-    background: rgba(55, 55, 55, 0.96);
-    color: #fff;
+  border-color: #555;
+  background: rgba(55, 55, 55, .96);
+  color: #fff;
 }
-
 .settings-corner svg {
-    display: block;
-    width: 22px;
-    height: 22px;
-    flex: 0 0 22px;
-    margin: 0;
-    padding: 0;
-    overflow: visible;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.7;
-    stroke-linecap: round;
-    stroke-linejoin: round;
+  display: block;
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
-
-/* 8. Модальные окна
-   --------------------------------------------------------- */
+/* ---------- Модалки ---------- */
 .modal-backdrop {
-    position: fixed;
-    z-index: 10;
-    inset: 0;
-    display: grid;
-    place-items: center;
-    padding: 20px;
-    background: rgba(0, 0, 0, 0.56);
-    backdrop-filter: blur(5px);
+  position: fixed;
+  z-index: 10;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, .56);
+  backdrop-filter: blur(5px);
 }
-
-[hidden] {
-    display: none !important;
-}
+[hidden] { display: none !important; }
 
 .modal {
-    width: min(440px, 100%);
-    padding: 22px;
-    border: 1px solid #414141;
-    border-radius: var(--radius-lg);
-    background: #262626;
-    box-shadow: var(--shadow-modal);
+  width: min(440px, 100%);
+  padding: 22px;
+  border: 1px solid #414141;
+  border-radius: var(--radius-lg);
+  background: #262626;
+  box-shadow: var(--shadow-modal);
 }
-
-.small-modal {
-    width: min(420px, 100%);
-}
+.small-modal { width: min(420px, 100%); }
 
 .modal-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
 }
-
-.modal h2 {
-    margin: 0;
-    font-size: 17px;
-    font-weight: 600;
-}
+.modal h2 { margin: 0; font-size: 17px; font-weight: 600; }
 
 .close-btn {
-    padding: 0 3px;
-    border: 0;
-    background: transparent;
-    color: #999;
-    font-size: 25px;
-    line-height: 1;
-    cursor: pointer;
+  padding: 0 3px;
+  border: 0;
+  background: transparent;
+  color: #999;
+  font-size: 25px;
+  line-height: 1;
+  cursor: pointer;
 }
+.close-btn:hover { color: #fff; }
 
-.close-btn:hover {
-    color: #fff;
-}
-
-
-/* 9. Настройки фона
-   --------------------------------------------------------- */
+/* ---------- Настройки фона ---------- */
 .setting-label {
-    margin-bottom: 13px;
-    color: #ddd;
-    font-size: 13px;
-    font-weight: 600;
+  margin-bottom: 13px;
+  color: #ddd;
+  font-size: 13px;
+  font-weight: 600;
 }
-
 .background-options {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
 }
-
-.swatch,
+.swatch, .color-picker-wrap {
+  position: relative;
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 2px solid #555;
+  border-radius: 50%;
+  background: var(--swatch);
+  cursor: pointer;
+}
+.swatch.active { outline: 2px solid #eee; outline-offset: 3px; }
 .color-picker-wrap {
-    position: relative;
-    display: grid;
-    width: 34px;
-    height: 34px;
-    place-items: center;
-    border: 2px solid #555;
-    border-radius: 50%;
-    background: var(--swatch);
-    cursor: pointer;
+  background: #353535;
+  color: #ddd;
+  font-size: 20px;
 }
-
-.swatch.active {
-    outline: 2px solid #eee;
-    outline-offset: 3px;
-}
-
-.color-picker-wrap {
-    background: #353535;
-    color: #ddd;
-    font-size: 20px;
-}
-
 .color-picker-wrap input {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    opacity: 0;
-    cursor: pointer;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
 }
-
 .upload-btn {
-    display: flex;
-    height: 40px;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    border: 1px solid #494949;
-    border-radius: var(--radius-sm);
-    background: #303030;
-    color: #ddd;
-    font-size: 12px;
-    cursor: pointer;
+  display: flex;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid #494949;
+  border-radius: var(--radius-sm);
+  background: #303030;
+  color: #ddd;
+  font-size: 12px;
+  cursor: pointer;
 }
-
-.upload-btn:hover {
-    background: #393939;
-}
-
-.html-upload-btn {
-    margin-top: 10px;
-}
+.upload-btn:hover { background: #393939; }
+.html-upload-btn { margin-top: 10px; }
 
 .text-btn {
-    display: block;
-    margin: 12px auto 0;
-    border: 0;
-    background: transparent;
-    color: #a5a5a5;
-    font-size: 12px;
-    cursor: pointer;
+  display: block;
+  margin: 12px auto 0;
+  border: 0;
+  background: transparent;
+  color: #a5a5a5;
+  font-size: 12px;
+  cursor: pointer;
 }
-
-.text-btn:hover {
-    color: #fff;
-}
+.text-btn:hover { color: #fff; }
 
 .hint {
-    margin: 12px 0 0;
-    color: #858585;
-    font-size: 11px;
-    line-height: 1.55;
+  margin: 12px 0 0;
+  color: #858585;
+  font-size: 11px;
+  line-height: 1.55;
 }
-
 .setting-divider {
-    height: 1px;
-    margin: 21px 0;
-    background: #3d3d3d;
+  height: 1px;
+  margin: 21px 0;
+  background: #3d3d3d;
 }
 
-
-/* 10. Форма добавления / редактирования закладки
-   --------------------------------------------------------- */
+/* ---------- Форма закладки ---------- */
 .bookmark-form {
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
 }
-
 .bookmark-form label {
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
-    color: #aaa;
-    font-size: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  color: #aaa;
+  font-size: 12px;
 }
-
 .bookmark-form input {
-    height: 42px;
-    padding: 0 12px;
-    border: 1px solid #454545;
-    border-radius: var(--radius-sm);
-    outline: 0;
-    background: var(--surface-input);
-    color: #eee;
-    font-size: 13px;
+  height: 42px;
+  padding: 0 12px;
+  border: 1px solid #454545;
+  border-radius: var(--radius-sm);
+  outline: 0;
+  background: var(--surface-input);
+  color: #eee;
+  font-size: 13px;
 }
-
-.bookmark-form input:focus {
-    border-color: #777;
-}
+.bookmark-form input:focus { border-color: #777; }
 
 .form-actions {
-    display: flex;
-    justify-content: flex-end;
-    gap: 9px;
-    margin-top: 5px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 9px;
+  margin-top: 5px;
 }
-
-.secondary-btn,
-.primary-btn {
-    padding: 9px 14px;
-    border-radius: var(--radius-sm);
-    font-size: 12px;
-    font-weight: 500;
-    cursor: pointer;
+.secondary-btn, .primary-btn {
+  padding: 9px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
 }
-
 .secondary-btn {
-    border: 1px solid #4a4a4a;
-    background: #333;
-    color: #ccc;
+  border: 1px solid #4a4a4a;
+  background: #333;
+  color: #ccc;
 }
-
 .primary-btn {
-    border: 1px solid #ececec;
-    background: #ececec;
-    color: #202020;
+  border: 1px solid #ececec;
+  background: #ececec;
+  color: #202020;
 }
+.primary-btn:hover { background: #fff; }
 
-.primary-btn:hover {
-    background: #fff;
-}
-
-
-/* 11. Контекстное меню закладок
-   --------------------------------------------------------- */
+/* ---------- Контекстное меню ---------- */
 .context-menu {
-    position: fixed;
-    z-index: 30;
-    min-width: 150px;
-    padding: 5px;
-    border: 1px solid #484848;
-    border-radius: 10px;
-    background: #292929;
-    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45);
+  position: fixed;
+  z-index: 30;
+  min-width: 150px;
+  padding: 5px;
+  border: 1px solid #484848;
+  border-radius: 10px;
+  background: #292929;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, .45);
 }
-
 .context-menu button {
-    display: block;
-    width: 100%;
-    padding: 9px 11px;
-    border: 0;
-    border-radius: 7px;
-    background: transparent;
-    color: #ddd;
-    font-size: 12px;
-    text-align: left;
-    cursor: pointer;
+  display: block;
+  width: 100%;
+  padding: 9px 11px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #ddd;
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
 }
+.context-menu button:hover { background: #3b3b3b; color: #fff; }
+.context-menu button.danger { color: var(--danger); }
 
-.context-menu button:hover {
-    background: #3b3b3b;
-    color: #fff;
-}
-
-.context-menu button.danger {
-    color: var(--danger);
-}
-
-
-/* 12. Адаптация под узкие экраны
-   --------------------------------------------------------- */
+/* ---------- Адаптив ---------- */
 @media (max-width: 560px) {
-    .topbar {
-        padding: 0 18px;
-    }
-
-    .main {
-        padding-right: 18px;
-        padding-left: 18px;
-    }
-
-    .hero {
-        margin-top: clamp(65px, 13vh, 120px);
-    }
-
-    .bookmarks-section {
-        margin-top: 34px;
-    }
-
-    .bookmark-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 9px;
-    }
-
-    .bookmark {
-        min-height: 96px;
-    }
-
-    .google-tag {
-        display: none;
-    }
-
-    .date {
-        margin-bottom: 26px;
-    }
-
-    .settings-corner {
-        bottom: 15px;
-        left: 15px;
-    }
+  .topbar { padding: 0 18px; }
+  .main { padding-inline: 18px; }
+  .hero { margin-top: clamp(65px, 13vh, 120px); }
+  .bookmarks-section { margin-top: 34px; }
+  .bookmark-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+  .bookmark { min-height: 96px; }
+  .date { margin-bottom: 26px; }
+  .settings-corner { bottom: 15px; left: 15px; }
 }
-
 @media (max-width: 360px) {
-    .bookmark-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
+  .bookmark-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
