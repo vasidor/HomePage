@@ -1,0 +1,213 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Monochrome Ambient</title>
+
+<style>
+    * {
+        box-sizing: border-box;
+    }
+
+    html,
+    body {
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        overflow: hidden;
+    }
+
+    body {
+        position: relative;
+        background:
+            radial-gradient(
+                ellipse at 50% 50%,
+                #202020 0%,
+                #171717 45%,
+                #101010 100%
+            );
+    }
+
+    /* Общий контейнер */
+    .ambient {
+        position: fixed;
+        inset: 0;
+        overflow: hidden;
+        isolation: isolate;
+        background:
+            linear-gradient(
+                135deg,
+                #151515 0%,
+                #1b1b1b 50%,
+                #111111 100%
+            );
+    }
+
+    /* Световые пятна */
+    .glow {
+        position: absolute;
+        width: 65vw;
+        height: 65vw;
+        max-width: 1000px;
+        max-height: 1000px;
+        border-radius: 50%;
+
+        /* Мягкое растворение без резкой границы */
+        filter: blur(100px);
+        opacity: 0.22;
+        pointer-events: none;
+        will-change: transform;
+    }
+
+    .glow-one {
+        top: -30%;
+        left: -20%;
+
+        background: radial-gradient(
+            circle,
+            rgba(185, 185, 185, 0.30) 0%,
+            rgba(155, 155, 155, 0.18) 20%,
+            rgba(125, 125, 125, 0.09) 40%,
+            rgba(100, 100, 100, 0.035) 58%,
+            transparent 75%
+        );
+
+        animation: drift-one 42s ease-in-out infinite alternate;
+    }
+
+    .glow-two {
+        right: -25%;
+        bottom: -40%;
+
+        width: 75vw;
+        height: 75vw;
+
+        background: radial-gradient(
+            circle,
+            rgba(190, 190, 190, 0.25) 0%,
+            rgba(155, 155, 155, 0.14) 22%,
+            rgba(120, 120, 120, 0.07) 43%,
+            rgba(100, 100, 100, 0.025) 60%,
+            transparent 78%
+        );
+
+        animation: drift-two 52s ease-in-out infinite alternate;
+    }
+
+    .glow-three {
+        top: 35%;
+        left: 35%;
+
+        width: 55vw;
+        height: 55vw;
+
+        background: radial-gradient(
+            circle,
+            rgba(170, 170, 170, 0.16) 0%,
+            rgba(140, 140, 140, 0.09) 25%,
+            rgba(110, 110, 110, 0.04) 48%,
+            transparent 75%
+        );
+
+        filter: blur(120px);
+        opacity: 0.18;
+
+        animation: drift-three 60s ease-in-out infinite alternate;
+    }
+
+    /* Едва заметная диагональная дымка */
+    .haze {
+        position: absolute;
+        inset: -50%;
+        background: linear-gradient(
+            115deg,
+            transparent 35%,
+            rgba(255, 255, 255, 0.018) 48%,
+            rgba(255, 255, 255, 0.035) 50%,
+            rgba(255, 255, 255, 0.018) 52%,
+            transparent 65%
+        );
+
+        transform: rotate(-8deg);
+        animation: haze-move 58s ease-in-out infinite alternate;
+        pointer-events: none;
+    }
+
+    /* Затемнение по краям */
+    .vignette {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+            ellipse at center,
+            transparent 35%,
+            rgba(0, 0, 0, 0.12) 70%,
+            rgba(0, 0, 0, 0.28) 100%
+        );
+
+        pointer-events: none;
+    }
+
+    @keyframes drift-one {
+        from {
+            transform: translate(-3%, -2%) scale(1);
+        }
+
+        to {
+            transform: translate(15%, 12%) scale(1.15);
+        }
+    }
+
+    @keyframes drift-two {
+        from {
+            transform: translate(3%, 2%) scale(1.05);
+        }
+
+        to {
+            transform: translate(-14%, -12%) scale(1.2);
+        }
+    }
+
+    @keyframes drift-three {
+        from {
+            transform: translate(-8%, 5%) scale(0.9);
+        }
+
+        to {
+            transform: translate(10%, -8%) scale(1.15);
+        }
+    }
+
+    @keyframes haze-move {
+        from {
+            transform: translateX(-8%) rotate(-8deg);
+        }
+
+        to {
+            transform: translateX(8%) rotate(-8deg);
+        }
+    }
+
+    /* Отключение анимации при соответствующей настройке системы */
+    @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+            animation: none !important;
+        }
+    }
+</style>
+</head>
+
+<body>
+    <div class="ambient">
+        <div class="glow glow-one"></div>
+        <div class="glow glow-two"></div>
+        <div class="glow glow-three"></div>
+
+        <div class="haze"></div>
+        <div class="vignette"></div>
+    </div>
+</body>
+</html>
