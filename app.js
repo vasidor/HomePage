@@ -55,7 +55,10 @@ function renderBookmarks(){
   grid.innerHTML="";
 
   if(!bookmarks.length){
-    grid.innerHTML='<div class="empty-hint">Здесь пока пусто. Нажми «Добавить», чтобы сохранить сайт.</div>';
+    const hint = document.createElement("div");
+hint.className = "empty-hint";
+hint.textContent = "Здесь пока пусто. Нажми «Добавить», чтобы сохранить сайт.";
+grid.appendChild(hint);
     return;
   }
 
